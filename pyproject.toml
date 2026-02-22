@@ -1,0 +1,46 @@
+[project]
+name = "ElementBench"
+version = "0.1.0"
+description = "Evaluation-Framework for Evaluation of PDF-Parsers for Downstream LLM Usage"
+authors = [{ name = "Leart Gashi", email = "lgi@mm-software.de" }]
+readme = "ReadMe.md"
+requires-python = ">=3.11"
+dependencies = [
+    "docling==2.58.0",
+    "marker-pdf==1.10.1",
+    "llama-parse==0.6.65",
+    "llama-cloud-services==0.6.65",
+    "PyMuPDF==1.26.6",
+    "pymupdf-layout==1.26.6",
+    "pymupdf4llm==0.2.7",
+
+    "mlflow==3.4.0",
+    "beautifulsoup4==4.13.5",
+    "fuzzywuzzy==0.18.0",
+    "Levenshtein==0.27.1",
+    "zss==1.2.0",
+    
+    "Markdown==3.9",
+    "markdown-it-py==4.0.0",
+    "linkify-it-py==2.0.3",
+    "streamlit==1.49.1",
+
+    "pytest==8.3.4",
+    "pytest-cov==6.0.0"
+]
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[project.scripts]
+elementBench = "src.CLI:main"
+
+[project.optional-dependencies]
+    vision-parse = [
+    "vision-parse == 0.1.13",
+    ]
