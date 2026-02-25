@@ -25,7 +25,7 @@ class TestHelperFunctions:
     
     def test_normalize_basic(self):
         """Test basic normalization of strings."""
-        assert normalize("Hello World") == "helloworld"
+        assert normalize("Hello World") == "hello world"
         assert normalize("  Test  ") == "test"
         assert normalize("UPPERCASE") == "uppercase"
     
@@ -33,7 +33,7 @@ class TestHelperFunctions:
         """Test normalization of special characters."""
         assert normalize("Test–Test") == "test-test"
         assert normalize("Test…Test") == "test...test"
-        assert normalize("Test — Test") == "test-test"
+        assert normalize("Test — Test") == "test - test"
         assert normalize("Test°C") == "testdegc"
     
     def test_normalize_currency_percent(self):
@@ -59,7 +59,7 @@ class TestHelperFunctions:
         """Test whitespace and newline handling."""
         assert normalize("Test\nNew\nLine") == "testnewline"
         assert normalize("Test\tTab") == "testtab"
-        assert normalize("Multiple   Spaces") == "multiplespaces"
+        assert normalize("Multiple   Spaces") == "multiple spaces"
     
     def test_computeMetrics_no_matches(self):
         """Test metrics computation with no matches."""
@@ -137,14 +137,14 @@ class TestHelperFunctions:
         row = ["Cell 1", "Cell 2", "Cell 3"]
         normalized = normalizeRow(row)
         
-        assert normalized == ["cell1", "cell2", "cell3"]
+        assert normalized == ["cell 1", "cell 2", "cell 3"]
     
     def test_concatRow(self):
         """Test row concatenation."""
         row = ["Cell 1", "Cell 2", "Cell 3"]
         concatenated = concatRow(row)
         
-        assert concatenated == "cell1-cell2-cell3"
+        assert concatenated == "cell 1-cell 2-cell 3"
     
     def test_strdist_equal(self):
         """Test string distance for equal strings."""

@@ -1,8 +1,9 @@
+**Copilot-Generated Testing Instructions for ParserEval**
 # Testing-Anleitung für ParserEval
 
 ## Übersicht
 
-Das Projekt verwendet **pytest** als Test-Framework für Unit-Tests. Die Tests befinden sich im `tests/` Verzeichnis und decken die wichtigsten Module ab:
+Das Projekt verwendet **pytest** als Test-Framework für Unit-Tests. Tests wurden zum Großteil KI-generiert. Die Tests befinden sich im `tests/` Verzeichnis und decken die wichtigsten Module ab:
 
 - **Evaluator** (42 Tests) - Alle Evaluierungs-Metriken und Hilfsfunktionen - **88% Coverage**
 - **Adapter** (47 Tests) - HTML-Adaption, LaTeX-Normalisierung, Listen-Verarbeitung - **95% Coverage**
